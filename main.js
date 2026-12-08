@@ -52,3 +52,53 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '-35% 0px -55% 0px' });
   sections.forEach((section) => observer.observe(section));
 }
+
+
+const journeySculpture = document.querySelector('.journey-sculpture');
+const journeyStage = document.querySelector('.hero-visual');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (journeySculpture && journeyStage && !reducedMotion.matches) {
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  let sculptureFrame = 0;
+
+  const updateSculpture = () => {
+    sculptureFrame = 0;
+    const stageTop = journeyStage.getBoundingClientRect().top;
+    const viewport = window.innerHeight || 1;
+    const fold = clamp((viewport * 0.16 - stageTop) / (viewport * 0.6), 0, 1);
+    journeySculpture.style.setProperty('--fold', fold.toFixed(3));
+    journeySculpture.style.setProperty('--ring-opacity', (0.22 + fold * 0.72).toFixed(3));
+    journeySculpture.style.setProperty('--arrow-turn', `${(fold * 125).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--arrow-scale', (1 - fold * 0.58).toFixed(3));
+    journeySculpture.style.setProperty('--cube-scale', (0.46 + fold * 0.54).toFixed(3));
+    journeySculpture.style.setProperty('--cube-turn-x', `${(-20 - fold * 34).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--cube-turn-y', `${(30 + fold * 125).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--orbit-turn', `${(fold * 110).toFixed(1)}deg`);
+    journeySculpture.dataset.phase = fold < 0.34 ? 'idea' : fold < 0.72 ? 'build' : 'execute';
+  };
+
+  const scheduleSculptureUpdate = () => {
+    if (!sculptureFrame) sculptureFrame = window.requestAnimationFrame(updateSculpture);
+  };
+
+  window.addEventListener('scroll', scheduleSculptureUpdate, { passive: true });
+  window.addEventListener('resize', scheduleSculptureUpdate);
+  journeySculpture.addEventListener('pointermove', (event) => {
+    const bounds = journeySculpture.getBoundingClientRect();
+    const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
+    const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
+    journeySculpture.style.setProperty('--tilt-x', `${((0.5 - y) * 20).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--tilt-y', `${((x - 0.5) * 24).toFixed(1)}deg`);
+  });
+  journeySculpture.addEventListener('pointerleave', () => {
+    journeySculpture.style.setProperty('--tilt-x', '0deg');
+    journeySculpture.style.setProperty('--tilt-y', '0deg');
+  });
+  updateSculpture();
+}
+
+journeySculpture?.addEventListener('click', () => {
+  const spinning = journeySculpture.classList.toggle('is-spinning');
+  journeySculpture.setAttribute('aria-pressed', String(spinning));
+});

@@ -45,3 +45,7 @@
 - Avoid generic stock photos, fake testimonials, made-up company logos and exaggerated claims; use custom-designed visual elements instead.
 - Ensure fast-loading, fully responsive layout, easy navigation, subtle useful hover states, accessible contrast, visible keyboard focus, semantic structure and a clear mobile layout. Keep supporting text legible with comfortable sizes and darker contrast. Use only subtle animations where helpful and respect reduced-motion preferences.
 - Use concise, natural language and first person where appropriate; avoid “visionary leader,” “passionate innovator,” “results-driven professional,” and “dynamic individual.”
+
+## [x] 9. Scroll-driven interactive 3D detail
+- Add creative 3D elements to the existing portfolio, including an arrow that transforms into a dimensional sculptural form as visitors scroll and a visually responsive interaction that makes the experience feel engaging.
+- Keep the treatment consistent with the warm editorial field-journal design, responsive and accessible; do not obstruct content, hijack scrolling, introduce fabricated information or rely on motion for essential content. Respect `prefers-reduced-motion` and keep the page usable without JavaScript.

@@ -382,3 +382,76 @@ body { font-size: 16px; line-height: 1.65; }
   .footer-email { font-size: 10px; }
   .footer-year { grid-column: 1 / -1; }
 }
+
+
+/* Scroll-driven route sculpture: the arrow folds into an orbital 3D build cube. */
+.journey-sculpture {
+  --fold: 0;
+  --ring-opacity: .22;
+  --arrow-turn: 0deg;
+  --arrow-scale: 1;
+  --cube-scale: .46;
+  --cube-turn-x: -20deg;
+  --cube-turn-y: 30deg;
+  --orbit-turn: 0deg;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: absolute;
+  z-index: 3;
+  top: 24%;
+  left: 48%;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  perspective: 520px;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+.journey-sculpture:focus-visible { outline-color: var(--lime); outline-offset: 1px; }
+.journey-rings, .journey-arrow, .journey-cube { position: absolute; inset: 0; transform-style: preserve-3d; }
+.journey-rings { opacity: var(--ring-opacity); transform: rotateZ(var(--orbit-turn)); transition: opacity .2s ease; }
+.journey-rings i { position: absolute; left: 26px; top: 4px; width: 44px; height: 88px; border: 1px solid rgba(214,250,91,.72); border-radius: 50%; transform: rotateX(58deg) rotateY(54deg); }
+.journey-rings i:nth-child(2) { transform: rotateX(60deg) rotateY(-54deg) rotateZ(58deg); border-color: rgba(210,226,239,.42); }
+.journey-rings i:nth-child(3) { left: 4px; top: 26px; width: 88px; height: 44px; transform: rotateX(58deg) rotateY(24deg); border-color: rgba(62,117,255,.65); }
+.journey-rings::after { content: ''; position: absolute; width: 6px; height: 6px; right: 13px; top: 17px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 13px rgba(214,250,91,.85); }
+.journey-arrow { display: grid; place-items: center; opacity: calc(1 - var(--fold)); transform: rotate(var(--arrow-turn)) scale(var(--arrow-scale)); transition: opacity .16s ease, transform .16s ease; }
+.journey-arrow svg { width: 78px; height: 78px; overflow: visible; filter: drop-shadow(0 7px 14px rgba(0,0,0,.35)); }
+.journey-arrow path { fill: var(--blue); stroke: var(--lime); stroke-width: 1.6; stroke-linejoin: round; }
+.journey-cube { position: absolute; inset: 0; opacity: var(--fold); transform: rotateX(var(--cube-turn-x)) rotateY(var(--cube-turn-y)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--cube-scale)); transition: opacity .18s ease, transform .2s ease; }
+.journey-cube::before { content: ''; position: absolute; inset: 16px; border-radius: 50%; background: radial-gradient(circle, rgba(36,86,232,.25), transparent 70%); filter: blur(4px); }
+.cube-face { position: absolute; left: 27px; top: 27px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(214,250,91,.86); background: linear-gradient(145deg, rgba(36,86,232,.78), rgba(20,33,45,.78)); color: #f6f4ed; font: 9px var(--mono); backface-visibility: visible; box-shadow: inset 0 0 15px rgba(214,250,91,.08); }
+.cube-front { transform: translateZ(21px); }
+.cube-back { transform: rotateY(180deg) translateZ(21px); background: rgba(20,33,45,.88); }
+.cube-right { transform: rotateY(90deg) translateZ(21px); background: rgba(36,86,232,.55); }
+.cube-left { transform: rotateY(-90deg) translateZ(21px); background: rgba(20,33,45,.9); }
+.cube-top { transform: rotateX(90deg) translateZ(21px); background: rgba(214,250,91,.72); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(21px); background: rgba(20,33,45,.88); }
+.journey-sculpture.is-spinning .journey-cube { animation: sculpture-turn 4.2s linear infinite; }
+.journey-sculpture.is-spinning .journey-rings { animation: orbit-turn 8s linear infinite; }
+@keyframes sculpture-turn { to { transform: rotateX(calc(var(--tilt-x) + 360deg)) rotateY(calc(var(--tilt-y) + 360deg)) scale(var(--cube-scale)); } }
+@keyframes orbit-turn { to { transform: rotateZ(calc(var(--orbit-turn) + 360deg)); } }
+.visual-margin-note { color: #d8ded9; font: 9px/1.7 var(--mono); letter-spacing: .1em; }
+.visual-margin-note span { color: var(--lime); font-size: 8px; }
+
+@media (max-width: 700px) {
+  .journey-sculpture { width: 82px; height: 82px; top: 26%; left: 50%; }
+  .journey-rings i { left: 22px; top: 3px; width: 38px; height: 76px; }
+  .journey-rings i:nth-child(3) { left: 3px; top: 22px; width: 76px; height: 38px; }
+  .cube-face { left: 23px; top: 23px; width: 36px; height: 36px; }
+  .cube-front { transform: translateZ(18px); }
+  .cube-back { transform: rotateY(180deg) translateZ(18px); }
+  .cube-right { transform: rotateY(90deg) translateZ(18px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(18px); }
+  .cube-top { transform: rotateX(90deg) translateZ(18px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-sculpture { --fold: .48; --arrow-turn: 0deg; --arrow-scale: .62; --cube-scale: .85; }
+  .journey-rings, .journey-arrow, .journey-cube { transition: none; }
+  .journey-sculpture.is-spinning .journey-cube,
+  .journey-sculpture.is-spinning .journey-rings { animation: none; }
+}
