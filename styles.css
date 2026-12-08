@@ -131,7 +131,6 @@ h3 { font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.18; let
 .project-top { display: flex; gap: 19px; align-items: center; font: 9px var(--mono); letter-spacing: .11em; color: #758087; }
 .project-number { color: var(--blue); }
 .project-category { color: #68737a; }
-.project-link-placeholder { margin-left: auto; color: #879095; font: 8px var(--mono); letter-spacing: .05em; }
 .project-body { display: grid; grid-template-columns: minmax(205px,.58fr) minmax(0,1.42fr); gap: 50px; padding-top: 22px; }
 .project-title-block { min-height: 195px; position: relative; }
 .project-title-block h3 { font-size: clamp(31px,4vw,46px); letter-spacing: -.07em; line-height: .98; }
@@ -208,8 +207,6 @@ h3 { font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.18; let
 .contact-email { display: inline-flex; gap: 18px; align-items: center; padding-bottom: 7px; border-bottom: 1px solid #737e82; color: #fff; text-decoration: none; font-size: 15px; }
 .contact-email span { color: var(--lime); }
 .contact-email:hover { color: var(--lime); }
-.contact-placeholder { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; color: #aeb9b9; font: 8px var(--mono); letter-spacing: .1em; }
-.contact-placeholder em { font-style: normal; color: #7c898c; border-right: 1px solid #48565e; padding-right: 9px; margin-right: 4px; letter-spacing: 0; }
 .contact-stamp { width: 132px; height: 132px; align-self: center; justify-self: end; border: 1px solid #59666d; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; color: #aab4b5; font: 8px var(--mono); letter-spacing: .14em; transform: rotate(8deg); }
 .contact-stamp i { font-style: normal; color: var(--lime); font-size: 17px; }
 .contact-stamp b { position: absolute; font: 700 23px var(--sans); color: rgba(214,250,91,.14); letter-spacing: -.1em; }
@@ -219,7 +216,6 @@ h3 { font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.18; let
 .footer-note { justify-self: center; }
 .footer-email { color: #56636a; text-decoration: none; text-transform: none; letter-spacing: 0; font: 10px var(--sans); }
 .footer-email:hover { color: var(--blue); }
-.footer-social { grid-column: 1 / 3; display: flex; gap: 18px; }
 .footer-year { justify-self: end; }
 
 @media (min-width: 1241px) {
@@ -312,7 +308,6 @@ h3 { font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.18; let
   .site-footer { grid-template-columns: 1fr auto; gap: 12px; padding-bottom: 23px; }
   .footer-note { grid-column: 1 / -1; justify-self: start; order: 2; }
   .footer-email { justify-self: end; font-size: 9px; }
-  .footer-social { grid-column: 1 / -1; flex-wrap: wrap; gap: 9px 14px; order: 3; font-size: 7px; }
   .footer-year { grid-column: 1 / -1; justify-self: start; order: 4; }
 }
 @media (max-width: 390px) {
@@ -325,4 +320,65 @@ h3 { font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.18; let
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+
+/* Readability refinements: darker supporting copy and larger body text. */
+:root { --muted: #4d5961; }
+body { font-size: 16px; line-height: 1.65; }
+.primary-nav a { font-size: 14px; color: #273641; }
+.button { font-size: 14px; }
+.hero-note { color: #4b5861; font-size: 13px; }
+.hero-footline { color: #46545d; font-size: 10px; }
+.metrics-head { color: #4b5861; font-size: 10px; }
+.metric-label { font-size: 12px; color: #283741; line-height: 1.4; }
+.metric-source { color: #4c5961; font-size: 9px; }
+.rail-caption { color: #59656c; font-size: 9px; }
+.margin-note { color: #4f5c64; }
+.mini-heading { color: #4f5c64; font-size: 10px; }
+.work-principles p { font-size: 14px; color: #293841; line-height: 1.6; }
+.entry-period { color: #46545c; font-size: 11px; }
+.entry-org { font-size: 10px; }
+.entry-org span { color: #4f5b63; }
+.entry-tag { color: #3d4b54; font-size: 9px; }
+.entry-context { color: #2f3e47; font-size: 15px; }
+.detail-list li { color: #35434b; font-size: 14px; line-height: 1.7; }
+.project-top { color: #4e5b63; font-size: 10px; }
+.project-category { color: #44525a; }
+.project-title-block > p { color: #4d5a61; font-size: 14px; }
+.project-facts p { color: #38464e; font-size: 13px; }
+.fact-label { color: #4e5c63; font-size: 9px; }
+.project-metrics small { color: #46545c; font-size: 11px; line-height: 1.55; }
+.project-proof { color: #44535b; font: 11px/1.65 var(--sans); }
+.project-stack span { color: #3f4e56; font-size: 9px; }
+.campus-context { color: #35444d; font-size: 14px; }
+.campus-highlights span { color: #273640; font-size: 12px; }
+.campus-highlights small { color: #46545c; font-size: 10px; }
+.campus-list li { color: #35434b; font-size: 13px; }
+.attendance-callout span { color: #4e5c63; font-size: 10px; }
+.award-year { font-size: 10px; }
+.award-status { color: #4e5c63; font-size: 9px; }
+.award p { color: #46545c; font-size: 12px; }
+.education-main p { color: #46545c; font-size: 13px; line-height: 1.5; }
+.education-result span { color: #46545c; font-size: 10px; }
+.tool-group p { color: #34434b; font-size: 14px; }
+.tool-group small, .interest-note small { color: #4c5961; font-size: 12px; }
+.interest-note p { color: #34434b; font-size: 14px; }
+.contact-copy { color: #e2e8e4; font-size: 15px; }
+.site-footer { color: #46545c; font-size: 10px; }
+.footer-name { font-size: 11px; }
+.footer-email { color: #35434b; font-size: 12px; }
+.footer-year { grid-column: 1 / -1; justify-self: end; }
+
+@media (max-width: 700px) {
+  .hero-footline { font-size: 9px; }
+  .metric-label { font-size: 12px; }
+  .metric-source { font-size: 9px; }
+  .entry-context { font-size: 14px; }
+  .detail-list li, .campus-list li { font-size: 13px; }
+  .award h3 { font-size: 16px; }
+  .award p { font-size: 11px; }
+  .education-main p { font-size: 12px; }
+  .footer-email { font-size: 10px; }
+  .footer-year { grid-column: 1 / -1; }
 }

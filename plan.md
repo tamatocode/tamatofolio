@@ -48,10 +48,10 @@ The source of truth for professional facts is the confirmed one-page résumé re
 4. Projects: RecurX (Blockchain), Engagement Automation (AI Systems), and Habilite Clinics (Frontend), with individual scope, contribution, learning language grounded in the résumé, and supported outcomes. No made-up project URLs.
 5. Leadership & campus involvement: Core Committee, Kronos (Jun 2025–Jun 2026) and Organising Committee, Darkroom (Sep 2024–Jun 2025), separate entries.
 6. Awards & achievements: four résumé entries, preserving distinctions, participants and year.
-7. Education: SSCBS, Kendriya Vidyalaya Kankarbagh, and Christ Church Diocesan School with the listed status/year and grades.
+7. Education: include the B.Sc. (Hons.) Computer Science program at SSCBS, University of Delhi, with its pursuing status and CGPA.
 8. Skills: résumé-listed tools/platforms, programming/data and domains.
 9. Interests: history, nutrition, photography and roller skating as written.
-10. Contact section and footer with `adin.24504@sscbs.du.ac.in`; LinkedIn/GitHub/project/resume links remain explicit, unlinked “link to add” placeholders.
+10. Contact section and footer with `adin.24504@sscbs.du.ac.in`; show no unavailable social, project or résumé URLs or placeholders.
 
 ## Dependencies and serving
 
