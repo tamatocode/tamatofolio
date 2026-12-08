@@ -2,7 +2,7 @@
 
 ## Product and implementation
 
-Build a single-page, responsive personal portfolio that introduces Adin as a hands-on builder across technology, product, growth and operations. The site will use plain semantic HTML, CSS and lightweight vanilla JavaScript; no backend, database, third-party UI package, stock imagery or fabricated logos are needed. The static page will be served by the declared project runtime on port 3000. `manus-routes.json` at the project root declares the home route before the first server start. Keep content in clear HTML sections; use CSS for custom diagrams, metric strips, decorative marks and a scroll-reactive 3D arrow-to-cube sculpture in the hero, with pointer tilt and an optional click-to-spin interaction. Do not add a 3D library or scroll-jacking.
+Build a single-page, responsive personal portfolio that introduces Adin as a hands-on builder across technology, product, growth and operations. The site will use plain semantic HTML, CSS and lightweight vanilla JavaScript; no backend, database, third-party UI package, stock imagery or fabricated logos are needed. The static page will be served by the declared project runtime on port 3000. `manus-routes.json` at the project root declares the home route before the first server start. Keep content in clear HTML sections; use CSS for custom diagrams, metric strips and decorative marks, plus a clearly visible dimensional robot in the hero that reacts to pointer and scroll. Preserve the arrow-to-3D-cube scroll transformation and click-to-spin interaction without adding a 3D library or hijacking scroll.
 
 The source of truth for professional facts is the confirmed one-page résumé retrieved from Adin’s earlier chat. Keep organization names, titles, date ranges, durations and figures as stated. Use the supplied hero and About copy and the résumé’s wording and exact scale for role details. Do not show his phone number or date of birth; only show the supplied email. Do not create certifications. Omit any project/social/resume links that were not supplied; never fabricate URLs or show missing-link placeholders.
 
@@ -24,7 +24,7 @@ The source of truth for professional facts is the confirmed one-page résumé re
 
 **Layout Paradigm:** asymmetric editorial two-column composition on desktop, with a narrow numbered section rail/marginal notes and a wide content column; collapses into a clean single column on mobile. Sections are separated by fine rules and a running progress motif rather than generic repeated cards.
 
-**Signature Elements:** (1) an “idea → build → operate → learn” progress line; (2) section numbers and tiny margin labels; (3) a folded arrow that resolves into an orbital 3D cube as the visitor scrolls, plus metric callouts paired with nearby organization/project labels.
+**Signature Elements:** (1) an “idea → build → operate → learn” progress line; (2) section numbers and tiny margin labels; (3) an arrow that folds into an orbital 3D cube, accompanied by a small dimensional robot that tracks pointer and scroll, plus metric callouts paired with nearby organization/project labels.
 
 **Interaction Philosophy:** clear anchors, visible keyboard focus, compact mobile navigation, and restrained hover/focus treatment. The route sculpture reacts to scroll and pointer movement, and can be spun with mouse or keyboard; it remains decorative and does not cover text, change scroll behavior, or carry essential information.
 

@@ -56,6 +56,7 @@ if ('IntersectionObserver' in window) {
 
 const journeySculpture = document.querySelector('.journey-sculpture');
 const journeyStage = document.querySelector('.hero-visual');
+const routeBot = document.querySelector('.route-robot');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (journeySculpture && journeyStage && !reducedMotion.matches) {
@@ -66,16 +67,18 @@ if (journeySculpture && journeyStage && !reducedMotion.matches) {
     sculptureFrame = 0;
     const stageTop = journeyStage.getBoundingClientRect().top;
     const viewport = window.innerHeight || 1;
-    const fold = clamp((viewport * 0.16 - stageTop) / (viewport * 0.6), 0, 1);
+    const fold = clamp((viewport * 0.52 - stageTop) / (viewport * 0.48), 0, 1);
     journeySculpture.style.setProperty('--fold', fold.toFixed(3));
-    journeySculpture.style.setProperty('--ring-opacity', (0.22 + fold * 0.72).toFixed(3));
+    journeySculpture.style.setProperty('--ring-opacity', (0.42 + fold * 0.5).toFixed(3));
     journeySculpture.style.setProperty('--arrow-turn', `${(fold * 125).toFixed(1)}deg`);
     journeySculpture.style.setProperty('--arrow-scale', (1 - fold * 0.58).toFixed(3));
-    journeySculpture.style.setProperty('--cube-scale', (0.46 + fold * 0.54).toFixed(3));
-    journeySculpture.style.setProperty('--cube-turn-x', `${(-20 - fold * 34).toFixed(1)}deg`);
-    journeySculpture.style.setProperty('--cube-turn-y', `${(30 + fold * 125).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--cube-scale', (0.62 + fold * 0.34).toFixed(3));
+    journeySculpture.style.setProperty('--cube-turn-x', `${(-18 - fold * 14).toFixed(1)}deg`);
+    journeySculpture.style.setProperty('--cube-turn-y', `${(28 + fold * 46).toFixed(1)}deg`);
     journeySculpture.style.setProperty('--orbit-turn', `${(fold * 110).toFixed(1)}deg`);
     journeySculpture.dataset.phase = fold < 0.34 ? 'idea' : fold < 0.72 ? 'build' : 'execute';
+    routeBot?.style.setProperty('--bot-lift', `${(-Math.sin(fold * Math.PI) * 7).toFixed(1)}px`);
+    routeBot?.style.setProperty('--bot-scroll-turn', `${((fold - 0.5) * 24).toFixed(1)}deg`);
   };
 
   const scheduleSculptureUpdate = () => {
@@ -84,6 +87,23 @@ if (journeySculpture && journeyStage && !reducedMotion.matches) {
 
   window.addEventListener('scroll', scheduleSculptureUpdate, { passive: true });
   window.addEventListener('resize', scheduleSculptureUpdate);
+  journeyStage.addEventListener('pointermove', (event) => {
+    if (!routeBot) return;
+    const bounds = journeyStage.getBoundingClientRect();
+    const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
+    const y = clamp((event.clientY - bounds.top) / bounds.height, 0, 1);
+    routeBot.style.setProperty('--bot-tilt-x', `${((0.5 - y) * 14).toFixed(1)}deg`);
+    routeBot.style.setProperty('--bot-tilt-y', `${((x - 0.5) * 20).toFixed(1)}deg`);
+    routeBot.style.setProperty('--bot-eye-x', `${((x - 0.5) * 3).toFixed(1)}px`);
+    routeBot.style.setProperty('--bot-eye-y', `${((y - 0.5) * 2).toFixed(1)}px`);
+  });
+  journeyStage.addEventListener('pointerleave', () => {
+    if (!routeBot) return;
+    routeBot.style.setProperty('--bot-tilt-x', '-3deg');
+    routeBot.style.setProperty('--bot-tilt-y', '0deg');
+    routeBot.style.setProperty('--bot-eye-x', '0px');
+    routeBot.style.setProperty('--bot-eye-y', '0px');
+  });
   journeySculpture.addEventListener('pointermove', (event) => {
     const bounds = journeySculpture.getBoundingClientRect();
     const x = clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
