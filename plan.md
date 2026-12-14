@@ -8,29 +8,29 @@ The source of truth for professional facts is the confirmed one-page résumé re
 
 ## Project structure
 
-- `index.html` — accessible page shell, responsive navigation, hero, all requested portfolio sections and footer.
-- `styles.css` — design tokens, editorial layout, responsive breakpoints, custom diagrams, 3D sculpture geometry, focus/hover states, and reduced-motion handling.
+- `index.html` — accessible page shell, responsive sidebar navigation, hero, all requested portfolio sections and footer.
+- `styles.css` — design tokens, retro window and sidebar layout, responsive breakpoints, custom diagrams, orbiting wordmark star, 3D sculpture geometry, focus/hover states, and reduced-motion handling.
 - `main.js` — progressive enhancement for mobile navigation, current-section indication, accessible menu state, and frame-scheduled scroll/pointer interaction for the hero sculpture; content remains readable without JavaScript.
 - `manus-routes.json` — declared home page route.
 - `plan.md` and `TODO.md` — project plan and outcome-level delivery tracking.
 
 ## Design
 
-**Design Movement:** Editorial field journal meets an understated product operations dashboard, following the user’s “From idea to execution” direction.
+**Design Movement:** A personal retro web-zone that borrows classic 1990s browser chrome, starfield backgrounds, bevelled desktop-window panels and playful neon marquees from the user-provided nicnonac.com reference, while retaining Adin’s “From idea to execution” identity.
 
-**Core Principles:** direct and human; structured for fast scanning; visually specific without decoration for decoration’s sake; restrained, legible and responsive.
+**Core Principles:** recognizably retro without copying the reference’s content; direct and human; legible at current type sizes; responsive and accessible, with decorative chrome kept separate from navigation and controls.
 
-**Color Philosophy:** warm paper/off-white evokes a working notebook; deep ink/navy keeps the work serious and readable; electric blue signals action and progress; a small acid-lime accent marks selected metrics and active states.
+**Color Philosophy:** starry near-black outer space frames classic cool-gray window surfaces; cobalt title bars recall old browser chrome; cyan, magenta and lime accents create period-appropriate energy while dark-on-light body text remains readable.
 
-**Layout Paradigm:** asymmetric editorial two-column composition on desktop, with a narrow numbered section rail/marginal notes and a wide content column; collapses into a clean single column on mobile. Sections are separated by fine rules and a running progress motif rather than generic repeated cards.
+**Layout Paradigm:** a centered browser-window frame contains the full one-page portfolio, with compact chrome and a persistent left sidebar. The sidebar order is About, Experience, Campus, Project, Say hello; it collapses into an accessible mobile menu. Existing résumé sections and content remain individually scannable.
 
-**Signature Elements:** (1) an “idea → build → operate → learn” progress line; (2) section numbers and tiny margin labels; (3) an arrow that folds into an orbital 3D cube, accompanied by a small dimensional robot that tracks pointer and scroll, plus metric callouts paired with nearby organization/project labels.
+**Signature Elements:** (1) a starfield backdrop with browser title/menu/address bars and welcome ticker; (2) a left sidebar and Adin’s AA/nameplate with an original, glowing orbiting star; (3) bevelled gray panels, neon accents, and the existing arrow-to-3D cube, reactive robot, cursor and project prism.
 
-**Interaction Philosophy:** clear anchors, visible keyboard focus, compact mobile navigation, and restrained hover/focus treatment. The route sculpture reacts to scroll and pointer movement, and can be spun with mouse or keyboard; it remains decorative and does not cover text, change scroll behavior, or carry essential information.
+**Interaction Philosophy:** keep real sidebar section links and keyboard focus obvious; browser chrome and the orbiting star are decorative only. The route sculpture reacts to scroll and pointer movement, and can be spun with mouse or keyboard; it remains decorative and does not cover text, change scroll behavior, or carry essential information.
 
-**Animation:** let scroll progress fold the arrow into a faceted orbital cube, with subtle pointer tilt and an optional click-triggered spin. Use requestAnimationFrame and passive input listeners, no external 3D dependency, no scroll-jacking or long entrance sequence; disable continuous transforms under `prefers-reduced-motion` and keep a clear static fallback.
+**Animation:** retain the existing requestAnimationFrame arrow fold, cursor tilt, robot response and click-triggered spin. The ticker and orbiting star stop under `prefers-reduced-motion`; no scroll-jacking, flashing content or new 3D dependencies.
 
-**Typography System:** Space Grotesk for display headings and compact labels; system sans-serif for reading text. Use a Google Fonts stylesheet with local system fallbacks so the page stays usable if the font request fails.
+**Typography System:** system Tahoma/Verdana for compact classic interface labels, Courier New for technical microcopy and a heavy system sans-serif display face for headings. No added font dependency; body copy stays at readable sizes.
 
 **Brand Essence:** A student builder’s field journal for people hiring across product, growth, operations, business and technology; practical, thoughtful, and clear.
 
@@ -38,7 +38,7 @@ The source of truth for professional facts is the confirmed one-page résumé re
 
 **Wordmark & Logo:** custom text mark “AA / FIELD NOTES” with a small drawn route/arrow motif; not a borrowed company or school logo.
 
-**Signature Brand Color:** electric blue `#2456e8`, reserved for links, progress and selected accents.
+**Signature Brand Color:** cobalt browser chrome with bright cyan, magenta and lime signal colors.
 
 ## Information architecture and content handling
 

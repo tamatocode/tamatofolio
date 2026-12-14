@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f4ed" />
+    <meta name="theme-color" content="#090719" />
     <meta name="description" content="Adin Azam is a Computer Science student at SSCBS, University of Delhi, building across technology, product, growth and operations." />
     <title>Adin Azam — From idea to execution</title>
     <link rel="icon" href="/public/favicon.svg" type="image/svg+xml" />
@@ -14,25 +14,36 @@
     <script src="/main.js" defer></script>
   </head>
   <body>
+    <div class="retro-browser">
+      <div class="retro-titlebar"><strong>Adin Azam — Web Zone</strong><span class="retro-window-controls" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="retro-menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Bookmarks</span><span>Help</span></div>
+      <div class="retro-address"><span>PORTFOLIO</span><strong>Adin Azam — From idea to execution</strong><span class="retro-address-status">ONLINE</span></div>
+      <div class="retro-ticker" aria-hidden="true"><span>*** WELCOME TO ADIN AZAM’S WEB ZONE *** FROM IDEA TO EXECUTION *** BUILDS · OPERATES · GROWS ***</span><span aria-hidden="true">*** WELCOME TO ADIN AZAM’S WEB ZONE *** FROM IDEA TO EXECUTION *** BUILDS · OPERATES · GROWS ***</span></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Adin Azam, back to top">
-        <span class="wordmark-symbol" aria-hidden="true"><span>A</span><span>A</span><i></i></span>
-        <span class="wordmark-copy"><strong>ADIN AZAM</strong><small>FIELD NOTES / 01</small></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#involvement">Campus</a>
-        <a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+    <div class="retro-layout">
+      <aside class="site-sidebar" aria-label="Portfolio sidebar">
+        <div class="sidebar-titlebar"><span>MENU / 01</span><span aria-hidden="true">AA</span></div>
+        <div class="sidebar-brand-row">
+          <a class="wordmark" href="#top" aria-label="Adin Azam, back to top">
+            <span class="wordmark-symbol" aria-hidden="true"><span>A</span><span>A</span><i></i></span>
+            <span class="wordmark-copy"><strong>ADIN AZAM</strong><small>FIELD NOTES / 01</small><span class="name-star-orbit" aria-hidden="true"><i>✦</i></span></span>
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+            <span></span><span></span>
+          </button>
+        </div>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#involvement">Campus</a>
+          <a href="#projects">Project</a>
+          <a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+        </nav>
+        <p class="sidebar-footer" aria-hidden="true">IDEA → BUILD → REPEAT</p>
+      </aside>
+      <div class="portfolio-column">
 
     <main id="main">
       <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
@@ -163,7 +174,7 @@
         <div class="section-rail"><span class="section-number">03</span><span class="rail-line"></span><span class="rail-caption">THINGS BUILT</span></div>
         <div class="section-content">
           <div class="section-title-row"><div><p class="eyebrow">PROJECTS / BUILT WITH INTENT</p><h2 id="projects-title">A few things<br />I’ve <span class="serif-italic">put in motion.</span></h2></div><span class="title-aside">03 / PROJECTS</span></div>
-          <aside class="project-prism-panel" aria-label="Interactive project index">
+          <aside class="project-prism-panel" aria-label="Interactive project prism">
             <div class="prism-panel-label"><span>PROJECT INDEX</span><span>[ 03 ]</span></div>
             <div class="prism-stage" id="project-prism-stage">
               <span class="prism-orbit prism-orbit--one" aria-hidden="true"></span>
@@ -183,11 +194,6 @@
               </div>
             </div>
             <div class="prism-current"><span class="prism-current-index">01</span><strong class="prism-current-name">RecurX</strong><span class="prism-current-hint">IN VIEW</span></div>
-            <nav class="prism-project-links" aria-label="Select a project">
-              <a href="#project-recurx"><span>01</span><strong>RecurX</strong><span aria-hidden="true">↘</span></a>
-              <a href="#project-automation"><span>02</span><strong>Engagement Automation</strong><span aria-hidden="true">↘</span></a>
-              <a href="#project-habilite"><span>03</span><strong>Habilite Clinics</strong><span aria-hidden="true">↘</span></a>
-            </nav>
             <p class="prism-instruction">SCROLL / TILT / SELECT A FACE</p>
           </aside>
           <article class="project-card project-recurx" id="project-recurx">
@@ -304,6 +310,9 @@
         <span class="cursor-ripple"></span>
       </div>
 
-      <footer class="site-footer"><a class="footer-name" href="#top">ADIN AZAM <span>↗</span></a><span class="footer-note">BUILT AROUND THE WORK.</span><a class="footer-email" href="mailto:adin.24504@sscbs.du.ac.in">adin.24504@sscbs.du.ac.in</a><span class="footer-year">FIELD NOTES / 2026</span></footer>
+      <footer class="site-footer"><a class="footer-name" href="#top">ADIN AZAM <span>↗</span></a><span class="footer-note">BUILT AROUND THE WORK. · STARFIELD: FELIX MITTERMEIER / PEXELS.</span><a class="footer-email" href="mailto:adin.24504@sscbs.du.ac.in">adin.24504@sscbs.du.ac.in</a><span class="footer-year">FIELD NOTES / 2026</span></footer>
+      </div>
+    </div>
+    </div>
     </body>
   </html>
