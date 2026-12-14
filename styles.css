@@ -1399,7 +1399,7 @@ h3 { color: #14172a; }
 .project-category { text-align: right; }
 .project-body { grid-template-columns: minmax(145px, .56fr) minmax(0, 1.44fr); align-items: start; gap: clamp(18px, 2vw, 24px); padding-top: 15px; }
 .project-title-block { display: flex; min-width: 0; min-height: 0; flex-direction: column; align-items: flex-start; }
-.project-title-block h3 { font-size: clamp(30px, 3vw, 39px); line-height: 1.04; text-shadow: none; }
+.project-title-block h3 { max-width: 100%; font-size: clamp(27px, 2vw, 33px); line-height: 1.04; text-shadow: none; }
 .project-title-block > p { max-width: 22ch; margin-top: 9px; }
 .automation-mark { position: relative; right: auto; bottom: auto; margin-top: 19px; flex: none; }
 .project-details { min-width: 0; }
@@ -1418,7 +1418,7 @@ h3 { color: #14172a; }
   .projects-section .section-content { display: block; }
   .project-prism-panel { position: relative; top: auto; margin: 0 0 22px; }
   .projects-section .project-card { grid-column: auto; width: 100%; }
-  .project-body { grid-template-columns: minmax(165px, .5fr) minmax(0, 1.5fr); gap: 22px; }
+  .project-body { grid-template-columns: minmax(170px, .62fr) minmax(0, 1.38fr); gap: 18px; }
 }
 @media (max-width: 700px) {
   .project-top { align-items: flex-start; flex-wrap: wrap; gap: 7px 12px; }
@@ -1439,6 +1439,10 @@ h3 { color: #14172a; }
   .project-metrics > span:last-child { grid-column: auto; }
 }
 
+@media (min-width: 701px) {
+  .project-metrics > span:last-child strong { font-size: clamp(16px, 1.45vw, 18px); letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+}
+
 /* Restore the interactive prism to the original sticky right rail; the project list is removed. */
 @media (min-width: 981px) {
   .projects-section .section-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(188px, 190px); column-gap: 20px; align-items: start; }
@@ -1449,7 +1453,7 @@ h3 { color: #14172a; }
   .prism-current { grid-column: auto; grid-row: auto; justify-self: auto; min-height: 31px; padding-top: 9px; border-top: 1px solid var(--line); }
   .prism-stage { grid-column: auto; grid-row: auto; height: 190px; margin: 5px -9px 0; }
   .prism-instruction { grid-column: auto; grid-row: auto; justify-self: auto; align-self: auto; margin: 9px 0 0; }
-  .project-body { grid-template-columns: minmax(125px, .45fr) minmax(0, 1.55fr); gap: 16px; }
+  .project-body { grid-template-columns: minmax(185px, .62fr) minmax(0, 1.38fr); gap: 16px; }
 }
 @media (max-width: 860px), (hover: none), (prefers-reduced-motion: reduce) {
   .project-prism-panel { display: none; }
